@@ -1,5 +1,7 @@
 /* ============================================================
-   Raia Delta v1.2.4 — Smart Text Diff Checker
+   Raia Delta v1.2.5 | Smart Text Diff Checker
+   Updated: 12 November 2026
+   Depends on: jsDiff, GSAP + ScrollTrigger, i18n.js
    ============================================================ */
 
 /* ---------------- State ---------------- */
@@ -8,38 +10,100 @@ var viewMode = 'split';
 var debounceTimer = null;
 var lastDiffResult = [];
 var toastTimer = null;
+var lastStats = null;
+var splitScrollCleanup = null;
+
+/* ---------------- Helpers ---------------- */
+var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function t(key, vars) {
+    return (window.i18n && window.i18n.t) ? window.i18n.t(key, vars) : key;
+}
+
+function storageGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+}
+
+function storageSet(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (e) { /* storage unavailable */ }
+}
 
 /* ---------------- Boot ---------------- */
 document.addEventListener('DOMContentLoaded', function () {
+    bindLanguageToggles();
+    syncLanguageToggles();
     initCookieBanner();
     initHeaderScroll();
     initHamburger();
+    initRevealAnimations();
     updateCount('a');
     updateCount('b');
 
-    console.log('%c🚀 Raia Delta v1.2.4', 'color:#3b82f6;font-weight:bold;font-size:14px');
-    console.log('%c📦 Built with ❤️ by Haiere & Hajir Studio', 'color:#94a3b8');
+    document.addEventListener('langchange', onLanguageChange);
+
+    console.log('%cRaia Delta v1.2.5', 'color:#3b82f6;font-weight:bold;font-size:14px');
+    console.log('%cBuilt with care by Haiere & Hajir Studio', 'color:#94a3b8');
 });
+
+/* ---------------- Language ---------------- */
+function bindLanguageToggles() {
+    document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var next = window.i18n.getLang() === 'id' ? 'en' : 'id';
+            window.i18n.setLang(next);
+        });
+    });
+}
+
+function syncLanguageToggles() {
+    var lang = window.i18n.getLang();
+    var nextLabel = lang === 'id' ? 'EN' : 'ID';
+    var nextName = lang === 'id' ? 'English' : 'Indonesian';
+    var ariaText = lang === 'id' ? 'Ganti bahasa ke English' : 'Switch language to Indonesian';
+
+    document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
+        var label = btn.querySelector('[data-lang-label]');
+        if (label) label.textContent = nextLabel;
+        btn.setAttribute('aria-label', ariaText);
+        btn.setAttribute('title', ariaText);
+        btn.setAttribute('lang', lang === 'id' ? 'en' : 'id');
+        btn.setAttribute('data-next-lang', nextName);
+    });
+}
+
+function onLanguageChange() {
+    syncLanguageToggles();
+    if (lastStats) {
+        renderStats(lastStats);
+    } else {
+        updateStatPills(0, 0);
+    }
+    updateCount('a');
+    updateCount('b');
+    if (!lastDiffResult.length) {
+        resetOutput();
+    }
+}
 
 /* ---------------- Cookie Consent ---------------- */
 function initCookieBanner() {
     var banner = document.getElementById('cookie-banner');
-    var consent = localStorage.getItem('cookie-consent');
+    var consent = storageGet('cookie-consent');
     if (!consent && banner) {
         setTimeout(function () { banner.classList.remove('hidden'); }, 800);
     }
 }
 
 function acceptCookies() {
-    localStorage.setItem('cookie-consent', 'accepted');
+    storageSet('cookie-consent', 'accepted');
     document.getElementById('cookie-banner').classList.add('hidden');
-    showToast('Cookies accepted ✓');
+    showToast(t('toast.cookieAccepted'));
 }
 
 function declineCookies() {
-    localStorage.setItem('cookie-consent', 'declined');
+    storageSet('cookie-consent', 'declined');
     document.getElementById('cookie-banner').classList.add('hidden');
-    showToast('Cookies declined');
+    showToast(t('toast.cookieDeclined'));
 }
 
 /* ---------------- Header Scroll ---------------- */
@@ -97,6 +161,86 @@ function initHamburger() {
     });
 }
 
+/* ---------------- Animations (GSAP) ---------------- */
+function initRevealAnimations() {
+    if (!window.gsap || reduceMotion) {
+        return;
+    }
+
+    if (window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+    }
+
+    /* Section and block reveals */
+    var reveals = document.querySelectorAll('[data-reveal]');
+    reveals.forEach(function (el) {
+        gsap.fromTo(el,
+            { opacity: 0, y: 16 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: 'power2.out',
+                clearProps: 'transform',
+                scrollTrigger: window.ScrollTrigger ? {
+                    trigger: el,
+                    start: 'top 92%',
+                    once: true
+                } : undefined
+            }
+        );
+    });
+
+    /* Staggered feature cards */
+    var cards = document.querySelectorAll('[data-stagger]');
+    if (cards.length) {
+        gsap.fromTo(cards,
+            { opacity: 0, y: 20 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                ease: 'power2.out',
+                stagger: 0.1,
+                clearProps: 'transform',
+                scrollTrigger: window.ScrollTrigger ? {
+                    trigger: cards[0].parentElement,
+                    start: 'top 88%',
+                    once: true
+                } : undefined
+            }
+        );
+    }
+
+    /* Header progress line, scrubbed with scroll */
+    if (window.ScrollTrigger) {
+        var bar = document.createElement('div');
+        bar.className = 'scroll-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bar);
+
+        gsap.fromTo(bar,
+            { scaleX: 0 },
+            {
+                scaleX: 1,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: document.documentElement,
+                    start: 'top top',
+                    end: 'bottom bottom',
+                    scrub: 0.3
+                }
+            }
+        );
+    }
+}
+
+function refreshAnimations() {
+    if (window.ScrollTrigger && !reduceMotion) {
+        window.ScrollTrigger.refresh();
+    }
+}
+
 /* ---------------- UI Helpers ---------------- */
 function focusInputA() {
     var el = document.getElementById('text-a');
@@ -108,7 +252,12 @@ function focusAndCompare() {
     runCompare();
 }
 
-/* ---------------- Mode & View Switchers ---------------- */
+function openUpload(side) {
+    var input = document.getElementById('upload-' + side);
+    if (input) input.click();
+}
+
+/* ---------------- Mode and View Switchers ---------------- */
 function setMode(m) {
     diffMode = m;
     var lineBtn = document.getElementById('mode-line');
@@ -131,14 +280,14 @@ function setView(v) {
     runCompare();
 }
 
-/* ---------------- Clear & Swap ---------------- */
+/* ---------------- Clear and Swap ---------------- */
 function clearBoth() {
     document.getElementById('text-a').value = '';
     document.getElementById('text-b').value = '';
     updateCount('a');
     updateCount('b');
     resetOutput();
-    showToast('Cleared all text');
+    showToast(t('toast.cleared'));
 }
 
 function clearPane(id) {
@@ -156,7 +305,7 @@ function swapTexts() {
     updateCount('a');
     updateCount('b');
     debouncedCompare();
-    showToast('Swapped texts');
+    showToast(t('toast.swapped'));
 }
 
 /* ---------------- File Upload ---------------- */
@@ -168,9 +317,9 @@ function loadFile(input, side) {
         document.getElementById('text-' + side).value = e.target.result;
         updateCount(side);
         debouncedCompare();
-        showToast('Loaded: ' + file.name);
+        showToast(t('toast.loaded', { name: file.name }));
     };
-    reader.onerror = function () { showToast('Failed to read file.'); };
+    reader.onerror = function () { showToast(t('toast.readFailed')); };
     reader.readAsText(file);
     input.value = '';
 }
@@ -180,7 +329,7 @@ function updateCount(side) {
     var ta = document.getElementById('text-' + side);
     var el = document.getElementById('count-' + side);
     if (ta && el) {
-        el.textContent = ta.value.length.toLocaleString() + ' chars';
+        el.textContent = t('pane.count', { count: window.i18n.formatNumber(ta.value.length) });
     }
 }
 
@@ -191,9 +340,16 @@ function debouncedCompare() {
 }
 
 /* ---------------- Main Comparison ---------------- */
+function setCompareLoading(isLoading) {
+    var btn = document.getElementById('btn-compare');
+    if (!btn) return;
+    btn.classList.toggle('is-loading', isLoading);
+    btn.setAttribute('aria-busy', String(isLoading));
+}
+
 function runCompare() {
     if (typeof Diff === 'undefined') {
-        showError('jsDiff library failed to load. Check your internet connection.');
+        showError(t('error.libraryMissing'));
         return;
     }
 
@@ -215,6 +371,7 @@ function runCompare() {
     if (ignoreWS) { a = normalizeWhitespace(a); b = normalizeWhitespace(b); }
 
     var parts;
+    setCompareLoading(true);
     try {
         if (diffMode === 'line') {
             parts = Diff.diffLines(a, b, { ignoreWhitespace: ignoreWS });
@@ -222,7 +379,8 @@ function runCompare() {
             parts = Diff.diffWords(a, b, { ignoreWhitespace: ignoreWS });
         }
     } catch (e) {
-        showError('Diff error: ' + e.message);
+        showError(t('error.diff', { message: e.message }));
+        setCompareLoading(false);
         return;
     }
 
@@ -234,6 +392,8 @@ function runCompare() {
         renderSplit(parts);
     }
     updateStats(parts);
+    setCompareLoading(false);
+    refreshAnimations();
 }
 
 /* ---------------- Utilities ---------------- */
@@ -243,23 +403,31 @@ function normalizeWhitespace(text) {
     }).join('\n');
 }
 
-function resetOutput() {
-    var out = document.getElementById('diff-output');
-    out.innerHTML =
-        '<div class="diff-placeholder" id="diff-placeholder">' +
-        '<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">' +
+function placeholderMarkup() {
+    return '<div class="diff-placeholder" id="diff-placeholder">' +
+        '<svg class="icon icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false">' +
         '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>' +
         '<polyline points="14 2 14 8 20 8"/>' +
         '<line x1="16" y1="13" x2="8" y2="13"/>' +
         '<line x1="16" y1="17" x2="8" y2="17"/>' +
         '<polyline points="10 9 9 9 8 9"/>' +
         '</svg>' +
-        '<p>Enter text in both panes and press <strong>Compare</strong>.<br />Live comparison is enabled while you type.</p>' +
+        '<p>' + t('diff.placeholder') + '</p>' +
         '</div>';
+}
+
+function resetOutput() {
+    var out = document.getElementById('diff-output');
+    out.innerHTML = placeholderMarkup();
     document.getElementById('diff-stats').style.display = 'none';
-    document.getElementById('stat-del-val').textContent = '0 removed';
-    document.getElementById('stat-add-val').textContent = '0 added';
+    lastStats = null;
+    updateStatPills(0, 0);
     lastDiffResult = [];
+}
+
+function updateStatPills(removed, added) {
+    document.getElementById('stat-del-val').textContent = t('stat.removed', { count: window.i18n.formatNumber(removed) });
+    document.getElementById('stat-add-val').textContent = t('stat.added', { count: window.i18n.formatNumber(added) });
 }
 
 function updateStats(parts) {
@@ -268,10 +436,8 @@ function updateStats(parts) {
     parts.forEach(function (p) {
         var count;
         if (diffMode === 'word') {
-            // Count words for word mode
             count = p.value.trim() ? p.value.trim().split(/\s+/).length : 0;
         } else {
-            // Count lines for line mode
             var lines = p.value.split('\n');
             if (lines[lines.length - 1] === '') lines.pop();
             count = lines.length;
@@ -282,19 +448,22 @@ function updateStats(parts) {
         else equal += count;
     });
 
-    document.getElementById('ds-removed').textContent = '— ' + removed;
-    document.getElementById('ds-added').textContent = '+ ' + added;
-    document.getElementById('ds-equal').textContent = '= ' + equal;
-    document.getElementById('diff-stats').style.display = 'flex';
+    lastStats = { removed: removed, added: added, equal: equal };
+    renderStats(lastStats);
+}
 
-    var label = diffMode === 'word' ? '' : '';
-    document.getElementById('stat-del-val').textContent = removed + ' removed';
-    document.getElementById('stat-add-val').textContent = added + ' added';
+function renderStats(stats) {
+    var fmt = function (n) { return window.i18n.formatNumber(n); };
+    document.getElementById('ds-removed').textContent = '− ' + fmt(stats.removed);
+    document.getElementById('ds-added').textContent = '+ ' + fmt(stats.added);
+    document.getElementById('ds-equal').textContent = '= ' + fmt(stats.equal);
+    document.getElementById('diff-stats').style.display = 'flex';
+    updateStatPills(stats.removed, stats.added);
 }
 
 function showError(msg) {
     var out = document.getElementById('diff-output');
-    out.innerHTML = '<div class="diff-placeholder"><p style="color:#f87171;">' + esc(msg) + '</p></div>';
+    out.innerHTML = '<div class="diff-placeholder"><p class="diff-error">' + esc(msg) + '</p></div>';
 }
 
 function esc(str) {
@@ -316,15 +485,15 @@ function renderUnified(parts) {
     var out = document.getElementById('diff-output');
 
     if (diffMode === 'word') {
-        var html = '<div class="word-diff-wrap">';
+        var wordHtml = '<div class="word-diff-wrap">';
         parts.forEach(function (p) {
             var e = esc(p.value);
-            if (p.removed) html += '<span class="word-del">' + e + '</span>';
-            else if (p.added) html += '<span class="word-add">' + e + '</span>';
-            else html += '<span>' + e + '</span>';
+            if (p.removed) wordHtml += '<span class="word-del">' + e + '</span>';
+            else if (p.added) wordHtml += '<span class="word-add">' + e + '</span>';
+            else wordHtml += '<span>' + e + '</span>';
         });
-        html += '</div>';
-        out.innerHTML = html;
+        wordHtml += '</div>';
+        out.innerHTML = wordHtml;
         return;
     }
 
@@ -367,6 +536,9 @@ function renderUnified(parts) {
 }
 
 /* ---------------- Split View ---------------- */
+var CHECK_ICON = '<svg class="icon" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"/></svg>';
+var CROSS_ICON = '<svg class="icon" style="width:11px;height:11px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
 function renderSplit(parts) {
     var out = document.getElementById('diff-output');
 
@@ -386,8 +558,8 @@ function renderSplit(parts) {
             return '<div class="split-col" id="split-' + side + '">' +
                 '<div class="split-col-header ' + side + '">' +
                 (side === 'left'
-                    ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Original'
-                    : '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Changed') +
+                    ? CROSS_ICON + ' ' + esc(t('diff.columnOriginal'))
+                    : CHECK_ICON + ' ' + esc(t('diff.columnChanged'))) +
                 '</div>' +
                 '<div class="word-diff-wrap">' + (content || '&nbsp;') + '</div>' +
                 '</div>';
@@ -404,8 +576,7 @@ function renderSplit(parts) {
         var p = parts[i];
 
         if (!p.removed && !p.added) {
-            var lines = splitLines(p.value);
-            lines.forEach(function (l) {
+            splitLines(p.value).forEach(function (l) {
                 leftRows.push({ type: 'neu', value: l });
                 rightRows.push({ type: 'neu', value: l });
             });
@@ -438,31 +609,31 @@ function renderSplit(parts) {
 
     var buildTable = function (rows) {
         var lineNum = 1;
-        var t = '<table class="split-table">';
+        var tbl = '<table class="split-table">';
         rows.forEach(function (row) {
             if (row.type === 'empty') {
-                t += '<tr class="empty-row">' +
+                tbl += '<tr class="empty-row">' +
                     '<td class="gutter"></td>' +
                     '<td class="line-num empty">·</td>' +
                     '<td class="sign-col empty">·</td>' +
                     '<td class="line-content">&nbsp;</td>' +
                     '</tr>';
             } else if (row.type === 'del') {
-                t += '<tr class="row-del">' +
+                tbl += '<tr class="row-del">' +
                     '<td class="gutter"></td>' +
                     '<td class="line-num">' + lineNum++ + '</td>' +
                     '<td class="sign-col">−</td>' +
                     '<td class="line-content">' + (esc(row.value) || '&nbsp;') + '</td>' +
                     '</tr>';
             } else if (row.type === 'add') {
-                t += '<tr class="row-add">' +
+                tbl += '<tr class="row-add">' +
                     '<td class="gutter"></td>' +
                     '<td class="line-num">' + lineNum++ + '</td>' +
                     '<td class="sign-col">+</td>' +
                     '<td class="line-content">' + (esc(row.value) || '&nbsp;') + '</td>' +
                     '</tr>';
             } else {
-                t += '<tr class="row-neu">' +
+                tbl += '<tr class="row-neu">' +
                     '<td class="gutter"></td>' +
                     '<td class="line-num">' + lineNum++ + '</td>' +
                     '<td class="sign-col">·</td>' +
@@ -470,33 +641,38 @@ function renderSplit(parts) {
                     '</tr>';
             }
         });
-        t += '</table>';
-        return t;
+        tbl += '</table>';
+        return tbl;
     };
 
     var html = '<div class="split-wrapper">' +
         '<div class="split-col" id="split-left">' +
-        '<div class="split-col-header left">' +
-        '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
-        'Original' +
-        '</div>' +
+        '<div class="split-col-header left">' + CROSS_ICON + esc(t('diff.columnOriginal')) + '</div>' +
         buildTable(leftRows) +
         '</div>' +
         '<div class="split-col" id="split-right">' +
-        '<div class="split-col-header right">' +
-        '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' +
-        'Changed' +
-        '<span class="sync-badge">SYNC</span>' +
+        '<div class="split-col-header right">' + CHECK_ICON + esc(t('diff.columnChanged')) +
+        '<span class="sync-badge">' + esc(t('diff.sync')) + '</span>' +
         '</div>' +
         buildTable(rightRows) +
         '</div>' +
         '</div>';
 
     out.innerHTML = html;
+    bindSplitScroll();
+}
 
-    /* Sync scroll between columns (desktop) */
+/* Sync scroll between columns (desktop only) */
+function bindSplitScroll() {
+    if (splitScrollCleanup) {
+        splitScrollCleanup();
+        splitScrollCleanup = null;
+    }
+
     var left = document.getElementById('split-left');
     var right = document.getElementById('split-right');
+    if (!left || !right || window.innerWidth <= 820) return;
+
     var syncing = false;
 
     function syncScroll(src, dst) {
@@ -507,13 +683,19 @@ function renderSplit(parts) {
         syncing = false;
     }
 
-    if (left && right && window.innerWidth > 820) {
-        left.addEventListener('scroll', function () { syncScroll(left, right); }, { passive: true });
-        right.addEventListener('scroll', function () { syncScroll(right, left); }, { passive: true });
-    }
+    var onLeft = function () { syncScroll(left, right); };
+    var onRight = function () { syncScroll(right, left); };
+
+    left.addEventListener('scroll', onLeft, { passive: true });
+    right.addEventListener('scroll', onRight, { passive: true });
+
+    splitScrollCleanup = function () {
+        left.removeEventListener('scroll', onLeft);
+        right.removeEventListener('scroll', onRight);
+    };
 }
 
-/* ---------------- Copy & Export ---------------- */
+/* ---------------- Copy and Export ---------------- */
 function diffToText() {
     return lastDiffResult.map(function (p) {
         var lines = splitLines(p.value);
@@ -524,12 +706,12 @@ function diffToText() {
 }
 
 function copyDiff() {
-    if (!lastDiffResult.length) { showToast('Nothing to copy yet.'); return; }
+    if (!lastDiffResult.length) { showToast(t('toast.copyEmpty')); return; }
     var text = diffToText();
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text)
-            .then(function () { showToast('Diff copied!'); })
+            .then(function () { showToast(t('toast.diffCopied')); })
             .catch(function () { fallbackCopy(text); });
     } else {
         fallbackCopy(text);
@@ -539,21 +721,22 @@ function copyDiff() {
 function fallbackCopy(text) {
     var ta = document.createElement('textarea');
     ta.value = text;
+    ta.setAttribute('readonly', '');
     ta.style.position = 'fixed';
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
     try {
         document.execCommand('copy');
-        showToast('Diff copied!');
+        showToast(t('toast.diffCopied'));
     } catch (e) {
-        showToast('Could not copy.');
+        showToast(t('toast.copyFailed'));
     }
     document.body.removeChild(ta);
 }
 
 function downloadDiff() {
-    if (!lastDiffResult.length) { showToast('Nothing to export yet.'); return; }
+    if (!lastDiffResult.length) { showToast(t('toast.exportEmpty')); return; }
     var text = diffToText();
     var blob = new Blob([text], { type: 'text/plain' });
     var url = URL.createObjectURL(blob);
@@ -564,20 +747,20 @@ function downloadDiff() {
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast('Diff exported!');
+    showToast(t('toast.exported'));
 }
 
 /* ---------------- Toast ---------------- */
 function showToast(msg, duration) {
     duration = duration || 2500;
-    var t = document.getElementById('toast');
+    var toast = document.getElementById('toast');
     var msgEl = document.getElementById('toast-msg');
-    if (!t || !msgEl) return;
+    if (!toast || !msgEl) return;
 
     msgEl.textContent = msg;
-    t.classList.remove('hidden');
+    toast.classList.remove('hidden');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.add('hidden'); }, duration);
+    toastTimer = setTimeout(function () { toast.classList.add('hidden'); }, duration);
 }
 
 /* ---------------- Keyboard Shortcuts ---------------- */

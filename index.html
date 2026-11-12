@@ -1,13 +1,15 @@
 <!DOCTYPE html>
+<!-- Raia Delta v1.2.5 | Updated: 12 November 2026 -->
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Raia Delta v1.2.4 | Free Online Text Diff Checker</title>
+    <title>Raia Delta v1.2.5 | Free Online Text Diff Checker</title>
 
     <meta
         name="description"
+        data-i18n-attr="content:meta.description"
         content="Raia Delta is a free, privacy-first online text diff checker for comparing code, text, and files with line or word-level differences. Fast, simple, and processed entirely in your browser."
     />
     <meta
@@ -28,8 +30,12 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://raia-delta.haiere.workers.dev/" />
     <meta property="og:site_name" content="Raia Delta" />
-    <meta property="og:title" content="Raia Delta v1.2.4 | Free Online Text Diff Checker" />
-    <meta property="og:description" content="Compare text, code, and files with fast line or word-level differences. Privacy-first, lightweight, and processed locally in your browser." />
+    <meta property="og:title" data-i18n-attr="content:meta.title" content="Raia Delta v1.2.5 | Free Online Text Diff Checker" />
+    <meta
+        property="og:description"
+        data-i18n-attr="content:meta.ogDescription"
+        content="Compare text, code, and files with fast line or word-level differences. Privacy-first, lightweight, and processed locally in your browser."
+    />
     <meta property="og:image" content="https://i.postimg.cc/8PJ0bhb1/H-haiere.webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -37,8 +43,12 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Raia Delta v1.2.4 | Free Online Text Diff Checker" />
-    <meta name="twitter:description" content="Compare text, code, and files with line or word-level differences in a fast, privacy-first browser tool." />
+    <meta name="twitter:title" data-i18n-attr="content:meta.title" content="Raia Delta v1.2.5 | Free Online Text Diff Checker" />
+    <meta
+        name="twitter:description"
+        data-i18n-attr="content:meta.twitterDescription"
+        content="Compare text, code, and files with line or word-level differences in a fast, privacy-first browser tool."
+    />
     <meta name="twitter:image" content="https://i.postimg.cc/8PJ0bhb1/H-haiere.webp" />
     <meta name="twitter:image:alt" content="Raia Delta text comparison tool preview" />
 
@@ -60,7 +70,7 @@
         "applicationSubCategory": "Text Comparison Tool",
         "operatingSystem": "Any",
         "browserRequirements": "Requires a modern web browser with JavaScript enabled",
-        "softwareVersion": "1.2.4",
+        "softwareVersion": "1.2.5",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "featureList": [
@@ -113,24 +123,22 @@
         rel="stylesheet"
     />
 
-    <!-- Font Awesome -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer"
-    />
-
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="style.css" />
 
-    <!-- Diff Library and Application Script -->
+    <!-- Libraries: jsDiff for diffing, GSAP for light motion -->
     <script src="https://cdn.jsdelivr.net/npm/diff@5.2.0/dist/diff.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+    <!-- i18n must load before the application script -->
+    <script src="i18n.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to main content</a>
+
     <!-- Header -->
     <header class="header" id="mainHeader" role="banner">
         <div class="header-left">
@@ -138,35 +146,42 @@
                 class="header-logo"
                 src="https://i.postimg.cc/8PJ0bhb1/H-haiere.webp"
                 alt="Haiere logo"
+                data-i18n-attr="alt:header.logoAlt"
                 width="38"
                 height="38"
                 decoding="async"
                 onerror="this.style.display='none'"
             />
-            <a href="/" class="header-brand" aria-label="Raia Delta home">
+            <a href="/" class="header-brand" data-i18n-attr="aria-label:header.homeAria" aria-label="Raia Delta home">
                 Raia<span>Delta</span>
             </a>
-            <span class="header-badge">v1.2.4</span>
+            <span class="header-badge">v1.2.5</span>
         </div>
 
-        <nav class="header-nav" aria-label="Main navigation">
-            <a href="#compare" class="active" aria-current="page">Compare</a>
-            <a href="https://raia-footer.netlify.app/#privacy" rel="noopener noreferrer">Privacy</a>
-            <a href="#text-a" class="nav-cta">Get Started</a>
+        <nav class="header-nav" aria-label="Main navigation" data-i18n-attr="aria-label:nav.main">
+            <a href="#compare" class="active" aria-current="page" data-i18n="nav.compare">Compare</a>
+            <a href="https://hajir.is-a.dev/raia-footer/#privacy" rel="noopener noreferrer" data-i18n="nav.privacy">Privacy</a>
+            <a href="#text-a" class="nav-cta" data-i18n="nav.start">Get Started</a>
             <a
                 href="https://buymeacoffee.com/hajirstudio"
                 class="nav-cta"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-i18n-attr="aria-label:nav.supportAria"
                 aria-label="Support Raia Delta on Buy Me a Coffee"
             >
-                <i class="fas fa-mug-hot" aria-hidden="true"></i>
-                Support
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                    <path d="M10 2v2" />
+                    <path d="M14 2v2" />
+                    <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+                    <path d="M6 2v2" />
+                </svg>
+                <span data-i18n="nav.support">Support</span>
             </a>
         </nav>
 
         <div class="header-right">
-            <div class="header-stats" aria-label="Diff statistics">
+            <div class="header-stats" data-i18n-attr="aria-label:stats.aria" aria-label="Diff statistics">
                 <div class="stat-pill" id="stat-del">
                     <span class="dot del" aria-hidden="true"></span>
                     <span id="stat-del-val">0 removed</span>
@@ -177,9 +192,19 @@
                 </div>
             </div>
 
+            <button class="lang-toggle" type="button" data-lang-toggle data-i18n-attr="aria-label:nav.language" aria-label="Switch language to Indonesian">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20" />
+                    <path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20" />
+                </svg>
+                <span data-lang-label>ID</span>
+            </button>
+
             <button
                 class="hamburger"
                 id="hamburgerBtn"
+                data-i18n-attr="aria-label:nav.toggleMenu"
                 aria-label="Toggle navigation menu"
                 aria-expanded="false"
                 aria-controls="mobileMenu"
@@ -193,105 +218,121 @@
     </header>
 
     <!-- Mobile Navigation -->
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-        <a href="#compare" class="active" aria-current="page">Compare</a>
-        <a href="https://raia-footer.netlify.app/#privacy" rel="noopener noreferrer">Privacy</a>
-        <a href="#text-a" class="nav-cta">Get Started</a>
+    <nav class="mobile-menu" id="mobileMenu" data-i18n-attr="aria-label:nav.mobile" aria-label="Mobile navigation">
+        <a href="#compare" class="active" aria-current="page" data-i18n="nav.compare">Compare</a>
+        <a href="https://hajir.is-a.dev/raia-footer/#privacy" rel="noopener noreferrer" data-i18n="nav.privacy">Privacy</a>
+        <a href="#text-a" class="nav-cta" data-i18n="nav.start">Get Started</a>
         <a
             href="https://buymeacoffee.com/hajirstudio"
             class="nav-cta"
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n-attr="aria-label:nav.supportAria"
             aria-label="Support Raia Delta on Buy Me a Coffee"
         >
-            <i class="fas fa-mug-hot" aria-hidden="true"></i>
-            Support the Project
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                <path d="M10 2v2" />
+                <path d="M14 2v2" />
+                <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+                <path d="M6 2v2" />
+            </svg>
+            <span data-i18n="nav.supportFull">Support the Project</span>
         </a>
+        <button class="lang-toggle lang-toggle-mobile" type="button" data-lang-toggle data-i18n-attr="aria-label:nav.language" aria-label="Switch language to Indonesian">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20" />
+                <path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20" />
+            </svg>
+            <span data-lang-label>ID</span>
+        </button>
     </nav>
 
-    <!-- Hero -->
-    <section class="hero" id="compare" aria-labelledby="hero-title">
+    <main class="app-wrapper" id="main-content" role="main" data-i18n-attr="aria-label:stats.aria" aria-label="Raia Delta text comparison application">
 
-        <h1 id="hero-title">
-            Compare Text
-            <br />
-            <span class="highlight">With Clarity</span>
-        </h1>
+        <!-- Hero -->
+        <section class="hero" id="compare" aria-labelledby="hero-title">
+            <h1 id="hero-title" data-reveal>
+                <span data-i18n="hero.titleLine1">Compare Text</span>
+                <br />
+                <span class="highlight" data-i18n="hero.titleLine2">With Clarity</span>
+            </h1>
 
-        <p>
-            Find changes in text, code, and files with accurate line-level
-            or word-level comparison. Fast, simple, and processed locally
-            in your browser.
-        </p>
+            <p data-reveal data-i18n="hero.desc">
+                Find changes in text, code, and files with accurate line-level
+                or word-level comparison. Fast, simple, and processed locally
+                in your browser.
+            </p>
 
-        <div class="hero-actions">
-            <button class="btn btn-primary" type="button" onclick="focusAndCompare()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                </svg>
-                Compare Now
-            </button>
-            <button class="btn btn-ghost" type="button" onclick="focusInputA()">
-                <i class="fas fa-keyboard" aria-hidden="true"></i>
-                Start Typing
-            </button>
-        </div>
+            <div class="hero-actions" data-reveal>
+                <button class="btn btn-primary" type="button" onclick="focusAndCompare()">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+    <path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" />
+    <path d="M8 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3" />
+    <path d="M12 3v18" />
+</svg>
+                    <span data-i18n="hero.cta.compare">Compare Now</span>
+                </button>
+                <button class="btn btn-ghost" type="button" onclick="focusInputA()">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
+                    </svg>
+                    <span data-i18n="hero.cta.type">Start Typing</span>
+                </button>
+            </div>
 
-        <div class="hero-note">
-            No account required · No text storage · Works on desktop and mobile
-        </div>
-    </section>
+            <p class="hero-note" data-reveal data-i18n="hero.note">No account required · No text storage · Works on desktop and mobile</p>
+        </section>
 
-    <!-- Main Application -->
-    <main class="app-wrapper" role="main" aria-label="Raia Delta text comparison application">
         <!-- Toolbar -->
-        <div class="toolbar" role="toolbar" aria-labelledby="toolbarLabel">
-            <span id="toolbarLabel" class="sr-only">Text comparison controls</span>
+        <div class="toolbar" role="toolbar" aria-labelledby="toolbarLabel" data-reveal>
+            <span id="toolbarLabel" class="sr-only" data-i18n="toolbar.aria">Text comparison controls</span>
 
             <div class="toolbar-section toolbar-actions">
                 <button class="btn btn-primary btn-sm" id="btn-compare" type="button" onclick="runCompare()">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false">
                         <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
                     </svg>
-                    Compare
+                    <span data-i18n="action.compare">Compare</span>
                 </button>
 
                 <button class="btn btn-ghost btn-sm" type="button" onclick="swapTexts()">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                         <path d="M7 16V4m0 0L3 8m4-4l4 4" />
                         <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
                     </svg>
-                    Swap
+                    <span data-i18n="action.swap">Swap</span>
                 </button>
 
                 <button class="btn btn-ghost btn-sm" type="button" onclick="clearBoth()">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                         <polyline points="3 6 5 6 21 6" />
                         <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
                         <path d="M10 11v6" />
                         <path d="M14 11v6" />
                     </svg>
-                    Clear
+                    <span data-i18n="action.clear">Clear</span>
                 </button>
             </div>
 
             <div class="toolbar-divider" aria-hidden="true"></div>
 
             <div class="toolbar-section">
-                <span class="toolbar-label">Mode</span>
-                <div class="toggle-group" role="group" aria-label="Diff comparison mode">
-                    <button class="toggle-option active" id="mode-line" type="button" onclick="setMode('line')" aria-pressed="true">Line</button>
-                    <button class="toggle-option" id="mode-word" type="button" onclick="setMode('word')" aria-pressed="false">Word</button>
+                <span class="toolbar-label" data-i18n="toolbar.mode">Mode</span>
+                <div class="toggle-group" role="group" data-i18n-attr="aria-label:toolbar.modeAria" aria-label="Diff comparison mode">
+                    <button class="toggle-option active" id="mode-line" type="button" onclick="setMode('line')" aria-pressed="true" data-i18n="mode.line">Line</button>
+                    <button class="toggle-option" id="mode-word" type="button" onclick="setMode('word')" aria-pressed="false" data-i18n="mode.word">Word</button>
                 </div>
             </div>
 
             <div class="toolbar-divider" aria-hidden="true"></div>
 
             <div class="toolbar-section">
-                <span class="toolbar-label">View</span>
-                <div class="toggle-group" role="group" aria-label="Diff result view">
-                    <button class="toggle-option active" id="view-split" type="button" onclick="setView('split')" aria-pressed="true">Split</button>
-                    <button class="toggle-option" id="view-unified" type="button" onclick="setView('unified')" aria-pressed="false">Unified</button>
+                <span class="toolbar-label" data-i18n="toolbar.view">View</span>
+                <div class="toggle-group" role="group" data-i18n-attr="aria-label:toolbar.viewAria" aria-label="Diff result view">
+                    <button class="toggle-option active" id="view-split" type="button" onclick="setView('split')" aria-pressed="true" data-i18n="view.split">Split</button>
+                    <button class="toggle-option" id="view-unified" type="button" onclick="setView('unified')" aria-pressed="false" data-i18n="view.unified">Unified</button>
                 </div>
             </div>
 
@@ -300,48 +341,51 @@
             <div class="toolbar-section toolbar-options">
                 <label class="checkbox-label">
                     <input type="checkbox" id="opt-ignore-case" onchange="debouncedCompare()" />
-                    Ignore Case
+                    <span data-i18n="option.ignoreCase">Ignore Case</span>
                 </label>
                 <label class="checkbox-label">
                     <input type="checkbox" id="opt-ignore-ws" onchange="debouncedCompare()" />
-                    Ignore Whitespace
+                    <span data-i18n="option.ignoreWhitespace">Ignore Whitespace</span>
                 </label>
             </div>
         </div>
 
         <!-- Input Panes -->
         <div class="input-area">
-            <section class="pane" aria-labelledby="paneA-title">
+            <section class="pane" data-reveal aria-labelledby="paneA-title">
                 <div class="pane-header">
                     <span class="pane-label original" id="paneA-title">
                         <span class="badge-dot original" aria-hidden="true"></span>
-                        Original Text
+                        <span data-i18n="pane.originalLabel">Original Text</span>
                     </span>
                     <div class="pane-actions">
                         <span class="char-count" id="count-a" aria-live="polite">0 chars</span>
-                        <label class="upload-btn" for="upload-a">
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <button class="upload-btn" type="button" onclick="openUpload('a')" data-i18n-attr="aria-label:pane.uploadOriginalAria">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                                 <polyline points="17 8 12 3 7 8" />
                                 <line x1="12" y1="3" x2="12" y2="15" />
                             </svg>
-                            Upload
-                        </label>
+                            <span data-i18n="action.upload">Upload</span>
+                        </button>
                         <input
                             type="file"
                             id="upload-a"
                             accept=".txt,.md,.json,.csv,.js,.ts,.html,.css,.py"
+                            data-i18n-attr="aria-label:pane.uploadOriginalAria"
                             aria-label="Upload original text file"
                             onchange="loadFile(this, 'a')"
+                            hidden
                         />
                         <button
                             class="icon-btn"
                             type="button"
                             onclick="clearPane('a')"
+                            data-i18n-attr="aria-label:pane.clearOriginalAria;title:action.clear"
                             aria-label="Clear original text"
                             title="Clear"
                         >
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false">
                                 <line x1="18" y1="6" x2="6" y2="18" />
                                 <line x1="6" y1="6" x2="18" y2="18" />
                             </svg>
@@ -350,6 +394,7 @@
                 </div>
                 <textarea
                     id="text-a"
+                    data-i18n-attr="placeholder:pane.originalPlaceholder;aria-label:pane.originalAria"
                     placeholder="Paste or type the original text here…"
                     spellcheck="false"
                     aria-label="Original text"
@@ -357,37 +402,40 @@
                 ></textarea>
             </section>
 
-            <section class="pane" aria-labelledby="paneB-title">
+            <section class="pane" data-reveal aria-labelledby="paneB-title">
                 <div class="pane-header">
                     <span class="pane-label changed" id="paneB-title">
                         <span class="badge-dot changed" aria-hidden="true"></span>
-                        Changed Text
+                        <span data-i18n="pane.changedLabel">Changed Text</span>
                     </span>
                     <div class="pane-actions">
                         <span class="char-count" id="count-b" aria-live="polite">0 chars</span>
-                        <label class="upload-btn" for="upload-b">
-                            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                        <button class="upload-btn" type="button" onclick="openUpload('b')" data-i18n-attr="aria-label:pane.uploadChangedAria">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                                 <polyline points="17 8 12 3 7 8" />
                                 <line x1="12" y1="3" x2="12" y2="15" />
                             </svg>
-                            Upload
-                        </label>
+                            <span data-i18n="action.upload">Upload</span>
+                        </button>
                         <input
                             type="file"
                             id="upload-b"
                             accept=".txt,.md,.json,.csv,.js,.ts,.html,.css,.py"
+                            data-i18n-attr="aria-label:pane.uploadChangedAria"
                             aria-label="Upload changed text file"
                             onchange="loadFile(this, 'b')"
+                            hidden
                         />
                         <button
                             class="icon-btn"
                             type="button"
                             onclick="clearPane('b')"
+                            data-i18n-attr="aria-label:pane.clearChangedAria;title:action.clear"
                             aria-label="Clear changed text"
                             title="Clear"
                         >
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false">
                                 <line x1="18" y1="6" x2="6" y2="18" />
                                 <line x1="6" y1="6" x2="18" y2="18" />
                             </svg>
@@ -396,6 +444,7 @@
                 </div>
                 <textarea
                     id="text-b"
+                    data-i18n-attr="placeholder:pane.changedPlaceholder;aria-label:pane.changedAria"
                     placeholder="Paste or type the changed text here…"
                     spellcheck="false"
                     aria-label="Changed text"
@@ -405,19 +454,19 @@
         </div>
 
         <!-- Diff Output -->
-        <section class="diff-section" aria-labelledby="diff-output-title">
+        <section class="diff-section" data-reveal aria-labelledby="diff-output-title">
             <div class="diff-header">
                 <div class="diff-title" id="diff-output-title">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" focusable="false">
                         <circle cx="12" cy="12" r="10" />
                         <line x1="12" y1="8" x2="12" y2="12" />
                         <line x1="12" y1="16" x2="12.01" y2="16" />
                     </svg>
-                    Diff Output
+                    <span data-i18n="diff.title">Diff Output</span>
                 </div>
 
                 <div class="diff-stats" id="diff-stats" style="display:none;" aria-live="polite" aria-atomic="true">
-                    <span class="stat-del" id="ds-removed">— 0</span>
+                    <span class="stat-del" id="ds-removed">− 0</span>
                     <span class="stat-sep" aria-hidden="true">|</span>
                     <span class="stat-add" id="ds-added">+ 0</span>
                     <span class="stat-sep" aria-hidden="true">|</span>
@@ -425,34 +474,34 @@
                 </div>
 
                 <div class="diff-actions">
-                    <button class="btn btn-sm btn-ghost" type="button" onclick="copyDiff()" aria-label="Copy diff as plain text">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <button class="btn btn-sm btn-ghost" type="button" onclick="copyDiff()" data-i18n-attr="aria-label:diff.copyAria" aria-label="Copy diff as plain text">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <rect x="9" y="9" width="13" height="13" rx="2" />
                             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                         </svg>
-                        Copy
+                        <span data-i18n="action.copy">Copy</span>
                     </button>
-                    <button class="btn btn-sm btn-ghost" type="button" onclick="downloadDiff()" aria-label="Download diff result">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <button class="btn btn-sm btn-ghost" type="button" onclick="downloadDiff()" data-i18n-attr="aria-label:diff.exportAria" aria-label="Download diff result">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                             <polyline points="7 10 12 15 17 10" />
                             <line x1="12" y1="15" x2="12" y2="3" />
                         </svg>
-                        Export
+                        <span data-i18n="action.export">Export</span>
                     </button>
                 </div>
             </div>
 
-            <div class="diff-output" id="diff-output" role="region" aria-labelledby="diff-output-title" aria-live="polite">
+            <div class="diff-output" id="diff-output" role="region" data-i18n-attr="aria-label:diff.title" aria-labelledby="diff-output-title" aria-live="polite">
                 <div class="diff-placeholder" id="diff-placeholder">
-                    <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                    <svg class="icon icon-xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                         <polyline points="14 2 14 8 20 8" />
                         <line x1="16" y1="13" x2="8" y2="13" />
                         <line x1="16" y1="17" x2="8" y2="17" />
                         <polyline points="10 9 9 9 8 9" />
                     </svg>
-                    <p>
+                    <p data-i18n-html="diff.placeholder">
                         Enter text in both panes and press <strong>Compare</strong>.
                         <br />
                         Live comparison is enabled while you type.
@@ -462,9 +511,9 @@
         </section>
 
         <!-- Info Section -->
-        <section class="info-section" aria-labelledby="about-tool-title">
-            <h2 id="about-tool-title">A simple text comparison tool</h2>
-            <p>
+        <section class="info-section" data-reveal aria-labelledby="about-tool-title">
+            <h2 id="about-tool-title" data-i18n="info.title">A simple text comparison tool</h2>
+            <p data-i18n="info.desc">
                 Raia Delta helps developers, writers, students, and researchers
                 quickly identify changes between two versions of text or code.
                 Use line mode for files and documents, or word mode for detailed
@@ -472,20 +521,28 @@
             </p>
 
             <div class="feature-grid">
-                <article class="feature-card">
-                    <i class="fas fa-lock" aria-hidden="true"></i>
-                    <h3>Privacy-first</h3>
-                    <p>Text comparison is designed to run locally in your browser.</p>
+                <article class="feature-card" data-stagger>
+                    <svg class="icon feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                        <rect x="3" y="11" width="18" height="11" rx="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                    <h3 data-i18n="feature.privacy.title">Privacy-first</h3>
+                    <p data-i18n="feature.privacy.desc">Text comparison is designed to run locally in your browser.</p>
                 </article>
-                <article class="feature-card">
-                    <i class="fas fa-code" aria-hidden="true"></i>
-                    <h3>Developer-friendly</h3>
-                    <p>Compare HTML, CSS, JavaScript, JSON, Markdown, and more.</p>
+                <article class="feature-card" data-stagger>
+                    <svg class="icon feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                        <polyline points="16 18 22 12 16 6" />
+                        <polyline points="8 6 2 12 8 18" />
+                    </svg>
+                    <h3 data-i18n="feature.dev.title">Developer-friendly</h3>
+                    <p data-i18n="feature.dev.desc">Compare HTML, CSS, JavaScript, JSON, Markdown, and more.</p>
                 </article>
-                <article class="feature-card">
-                    <i class="fas fa-bolt" aria-hidden="true"></i>
-                    <h3>Fast and lightweight</h3>
-                    <p>No account, installation, or complicated configuration is required.</p>
+                <article class="feature-card" data-stagger>
+                    <svg class="icon feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                    <h3 data-i18n="feature.fast.title">Fast and lightweight</h3>
+                    <p data-i18n="feature.fast.desc">No account, installation, or complicated configuration is required.</p>
                 </article>
             </div>
         </section>
@@ -496,6 +553,7 @@
         <img
             src="https://i.postimg.cc/8PJ0bhb1/H-haiere.webp"
             alt="Haiere logo"
+            data-i18n-attr="alt:footer.logoAlt"
             class="footer-logo"
             loading="lazy"
             decoding="async"
@@ -504,73 +562,97 @@
         />
 
         <div class="footer-name">Raia<span>Delta</span></div>
-        <div class="footer-tagline">Where every change becomes clear</div>
+        <div class="footer-tagline" data-i18n="footer.tagline">Where every change becomes clear</div>
 
         <div class="footer-divider" aria-hidden="true"></div>
 
-        <div class="footer-links">
-            <a href="https://raia-footer.netlify.app/#privacy" class="footer-link" rel="noopener noreferrer">
-                <i class="fas fa-shield-alt" aria-hidden="true"></i>
-                Privacy
+        <nav class="footer-links" aria-label="Footer">
+            <a href="https://hajir.is-a.dev/raia-footer/#privacy" class="footer-link" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span data-i18n="footer.privacy">Privacy</span>
             </a>
-            <a href="https://raia-footer.netlify.app/#cookie" class="footer-link" rel="noopener noreferrer">
-                <i class="fas fa-cookie-bite" aria-hidden="true"></i>
-                Cookie Policy
+            <a href="https://hajir.is-a.dev/raia-footer/#cookie" class="footer-link" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                    <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
+                    <circle cx="8" cy="9" r="1" fill="currentColor" />
+                    <circle cx="15" cy="15" r="1" fill="currentColor" />
+                    <circle cx="8.5" cy="15.5" r="0.5" fill="currentColor" />
+                </svg>
+                <span data-i18n="footer.cookie">Cookie Policy</span>
             </a>
             <a
                 href="https://buymeacoffee.com/hajirstudio"
                 class="footer-link"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-i18n-attr="aria-label:nav.supportAria"
                 aria-label="Support Haiere on Buy Me a Coffee"
             >
-                <i class="fas fa-mug-hot" aria-hidden="true"></i>
-                Support the Project
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                    <path d="M10 2v2" />
+                    <path d="M14 2v2" />
+                    <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+                    <path d="M6 2v2" />
+                </svg>
+                <span data-i18n="footer.support">Support the Project</span>
             </a>
-        </div>
+        </nav>
 
         <div class="support-card" aria-label="Support Raia Delta">
-            <span>Enjoying Raia Delta?</span>
+            <span data-i18n="footer.supportPrompt">Enjoying Raia Delta?</span>
             <a
                 href="https://buymeacoffee.com/hajirstudio"
                 class="btn btn-ghost btn-sm"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-i18n-attr="aria-label:footer.supportAria"
                 aria-label="Buy Haiere a coffee"
             >
-                <i class="fas fa-mug-hot" aria-hidden="true"></i>
-                Buy Me a Coffee
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                    <path d="M10 2v2" />
+                    <path d="M14 2v2" />
+                    <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+                    <path d="M6 2v2" />
+                </svg>
+                <span data-i18n="footer.supportButton">Buy Me a Coffee</span>
             </a>
         </div>
 
         <div class="footer-divider" aria-hidden="true"></div>
 
-        <div class="copyright">
-            © 2026 Haiere. All rights reserved. Raia Delta v1.2.4
+        <div class="copyright" data-i18n="footer.copyright">
+            © 2026 Haiere. All rights reserved. Raia Delta v1.2.5
         </div>
     </footer>
 
     <!-- Toast Notification -->
     <div class="toast hidden" id="toast" role="status" aria-live="polite" aria-atomic="true">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" aria-hidden="true" focusable="false">
             <polyline points="20 6 9 17 4 12" />
         </svg>
         <span id="toast-msg">Copied!</span>
     </div>
 
     <!-- Cookie Banner -->
-    <div id="cookie-banner" class="hidden" role="dialog" aria-modal="true" aria-labelledby="cookie-title">
+    <div id="cookie-banner" class="hidden" role="dialog" aria-labelledby="cookie-title" data-i18n-attr="aria-label:cookie.aria" aria-label="Cookie notice">
         <div class="cookie-content">
             <div class="cookie-text" id="cookie-title">
-                <i class="fas fa-cookie-bite" aria-hidden="true"></i>
-                <span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                    <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
+                    <circle cx="8" cy="9" r="1" fill="currentColor" />
+                    <circle cx="15" cy="15" r="1" fill="currentColor" />
+                    <circle cx="8.5" cy="15.5" r="0.5" fill="currentColor" />
+                </svg>
+                <span data-i18n-html="cookie.text">
                     We use cookies to improve your experience. By continuing, you accept our
-                    <a href="https://raia-footer.netlify.app/#cookie" rel="noopener noreferrer">cookie policy</a>.
+                    <a href="https://hajir.is-a.dev/raia-footer/#cookie" rel="noopener noreferrer">cookie policy</a>.
                 </span>
             </div>
             <div class="cookie-actions">
-                <button class="btn-cookie btn-cookie-decline" type="button" onclick="declineCookies()">Decline</button>
-                <button class="btn-cookie btn-cookie-accept" type="button" onclick="acceptCookies()">Accept</button>
+                <button class="btn-cookie btn-cookie-decline" type="button" onclick="declineCookies()" data-i18n="cookie.decline">Decline</button>
+                <button class="btn-cookie btn-cookie-accept" type="button" onclick="acceptCookies()" data-i18n="cookie.accept">Accept</button>
             </div>
         </div>
     </div>
