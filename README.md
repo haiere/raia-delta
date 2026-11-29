@@ -8,14 +8,14 @@ Compare text, code, and files directly in your browser. No account is required, 
 
 <br />
 
-<a href="https://raia-delta.haiere.workers.dev/">
+<a href="https://hajir.is-a.dev/raia-delta/">
   <img src="https://i.postimg.cc/8PJ0bhb1/H-haiere.webp" alt="Raia Delta logo" width="96" />
 </a>
 
 <br />
 
-<a href="https://raia-delta.haiere.workers.dev/">
-  <img src="https://img.shields.io/badge/Live_Demo-raia--delta.haiere.workers.dev-3B82F6?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live demo of Raia Delta" />
+<a href="https://hajir.is-a.dev/raia-delta/">
+  <img src="https://img.shields.io/badge/Live_Demo-hajir.is-a.dev/hajirsync-3B82F6?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live demo of Raia Delta" />
 </a>
 <a href="https://buymeacoffee.com/hajirstudio">
   <img src="https://img.shields.io/badge/Support_the_Project-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Support Raia Delta on Buy Me a Coffee" />
@@ -140,7 +140,7 @@ It supports:
 
 **Hosted version**
 
-Open the official site: **[raia-delta.haiere.workers.dev](https://raia-delta.haiere.workers.dev/)**
+Open the official site: **[hajir.is-a.dev/raia-delta](https://hajir.is-a.dev/raia-delta/)**
 
 **Run locally**
 
@@ -513,8 +513,8 @@ Raia Delta is provided for personal and internal use. Redistribution, resale, mo
 
 Developed and maintained by Haiere & Hajir Studio.
 
-<a href="https://raia-delta.haiere.workers.dev/">
-  <img src="https://img.shields.io/badge/Website-raia--delta.haiere.workers.dev-3B82F6?style=flat-square&logo=cloudflare&logoColor=white" alt="Website" />
+<a href="https://hajir.is-a.dev/raia-delta/">
+  <img src="https://img.shields.io/badge/Website-hajir.is-a.dev/hajirsync-3B82F6?style=flat-square&logo=cloudflare&logoColor=white" alt="Website" />
 </a>
 <a href="https://github.com/haiere/raia-delta">
   <img src="https://img.shields.io/badge/Repository-github.com%2Fhaiere%2Fraia--delta-181717?style=flat-square&logo=github&logoColor=white" alt="Repository" />
@@ -538,7 +538,7 @@ Raia Delta · Where every change becomes clear
 
 <br />
 
-<a href="https://raia-delta.haiere.workers.dev/">
+<a href="https://hajir.is-a.dev/raia-delta/">
   <img src="https://img.shields.io/badge/Visit_Raia_Delta-3B82F6?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Visit Raia Delta" />
 </a>
 
