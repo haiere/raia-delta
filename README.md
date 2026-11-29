@@ -15,7 +15,7 @@ Compare text, code, and files directly in your browser. No account is required, 
 <br />
 
 <a href="https://hajir.is-a.dev/raia-delta/">
-  <img src="https://img.shields.io/badge/Live_Demo-hajir.is-a.dev/hajirsync-3B82F6?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live demo of Raia Delta" />
+  <img src="https://img.shields.io/badge/Live_Demo-hajir.is--a.dev%2Fraia--delta-3B82F6?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live demo of Raia Delta" />
 </a>
 <a href="https://buymeacoffee.com/hajirstudio">
   <img src="https://img.shields.io/badge/Support_the_Project-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Support Raia Delta on Buy Me a Coffee" />
