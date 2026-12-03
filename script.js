@@ -1,6 +1,6 @@
 /* ============================================================
-   Raia Delta v1.2.5 | Smart Text Diff Checker
-   Updated: 12 November 2026
+   Raia Delta v1.2.6 | Smart Text Diff Checker
+   Updated:
    Depends on: jsDiff, GSAP + ScrollTrigger, i18n.js
    ============================================================ */
 
@@ -14,7 +14,6 @@ var lastStats = null;
 var splitScrollCleanup = null;
 
 /* ---------------- Helpers ---------------- */
-var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function t(key, vars) {
     return (window.i18n && window.i18n.t) ? window.i18n.t(key, vars) : key;
@@ -41,7 +40,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     document.addEventListener('langchange', onLanguageChange);
 
-    console.log('%cRaia Delta v1.2.5', 'color:#3b82f6;font-weight:bold;font-size:14px');
+    console.log('%cRaia Delta v1.2.6', 'color:#3b82f6;font-weight:bold;font-size:14px');
     console.log('%cBuilt with care by Haiere & Hajir Studio', 'color:#94a3b8');
 });
 
@@ -162,8 +161,13 @@ function initHamburger() {
 }
 
 /* ---------------- Animations (GSAP) ---------------- */
+/* Only opacity and transform are animated. gsap.matchMedia() keeps the motion
+   off when the person asks for reduced motion, and reverts ScrollTriggers
+   when the query stops matching. */
+var motionMatch = null;
+
 function initRevealAnimations() {
-    if (!window.gsap || reduceMotion) {
+    if (!window.gsap || typeof gsap.matchMedia !== 'function') {
         return;
     }
 
@@ -171,72 +175,81 @@ function initRevealAnimations() {
         gsap.registerPlugin(ScrollTrigger);
     }
 
-    /* Section and block reveals */
-    var reveals = document.querySelectorAll('[data-reveal]');
-    reveals.forEach(function (el) {
-        gsap.fromTo(el,
-            { opacity: 0, y: 16 },
-            {
-                opacity: 1,
-                y: 0,
-                duration: 0.6,
-                ease: 'power2.out',
-                clearProps: 'transform',
-                scrollTrigger: window.ScrollTrigger ? {
-                    trigger: el,
-                    start: 'top 92%',
-                    once: true
-                } : undefined
-            }
-        );
-    });
+    motionMatch = gsap.matchMedia();
 
-    /* Staggered feature cards */
-    var cards = document.querySelectorAll('[data-stagger]');
-    if (cards.length) {
-        gsap.fromTo(cards,
-            { opacity: 0, y: 20 },
-            {
-                opacity: 1,
-                y: 0,
-                duration: 0.5,
-                ease: 'power2.out',
-                stagger: 0.1,
-                clearProps: 'transform',
-                scrollTrigger: window.ScrollTrigger ? {
-                    trigger: cards[0].parentElement,
-                    start: 'top 88%',
-                    once: true
-                } : undefined
-            }
-        );
-    }
-
-    /* Header progress line, scrubbed with scroll */
-    if (window.ScrollTrigger) {
-        var bar = document.createElement('div');
-        bar.className = 'scroll-progress';
-        bar.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(bar);
-
-        gsap.fromTo(bar,
-            { scaleX: 0 },
-            {
-                scaleX: 1,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: document.documentElement,
-                    start: 'top top',
-                    end: 'bottom bottom',
-                    scrub: 0.3
+    motionMatch.add('(prefers-reduced-motion: no-preference)', function () {
+        /* Section and block reveals (hero and info copy only; forms, toolbar, and main buttons stay static) */
+        gsap.utils.toArray('[data-reveal]').forEach(function (el) {
+            gsap.fromTo(el,
+                { opacity: 0, y: 16 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.6,
+                    ease: 'power2.out',
+                    clearProps: 'transform',
+                    scrollTrigger: window.ScrollTrigger ? {
+                        trigger: el,
+                        start: 'top 92%',
+                        once: true
+                    } : undefined
                 }
-            }
-        );
-    }
+            );
+        });
+
+        /* Staggered feature cards */
+        var cards = gsap.utils.toArray('[data-stagger]');
+        if (cards.length) {
+            gsap.fromTo(cards,
+                { opacity: 0, y: 20 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.5,
+                    ease: 'power2.out',
+                    stagger: 0.1,
+                    clearProps: 'transform',
+                    scrollTrigger: window.ScrollTrigger ? {
+                        trigger: cards[0].parentElement,
+                        start: 'top 88%',
+                        once: true
+                    } : undefined
+                }
+            );
+        }
+
+        /* Scroll progress bar, scrubbed with scroll (scaleX is a transform) */
+        if (window.ScrollTrigger) {
+            var bar = document.createElement('div');
+            bar.className = 'scroll-progress';
+            bar.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(bar);
+
+            gsap.fromTo(bar,
+                { scaleX: 0 },
+                {
+                    scaleX: 1,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: document.documentElement,
+                        start: 'top top',
+                        end: 'bottom bottom',
+                        scrub: 0.3
+                    }
+                }
+            );
+        }
+
+        /* Cleanup: ScrollTriggers are killed when this context reverts */
+        return function () {
+            var bars = document.querySelectorAll('.scroll-progress');
+            bars.forEach(function (node) { node.remove(); });
+        };
+    });
 }
 
 function refreshAnimations() {
-    if (window.ScrollTrigger && !reduceMotion) {
+    if (window.ScrollTrigger) {
         window.ScrollTrigger.refresh();
     }
 }

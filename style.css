@@ -1,12 +1,12 @@
 /* ============================================================
-   Raia Delta v1.2.5 | Stylesheet
-   Updated: 12 November 2026
+   Raia Delta v1.2.6 | Stylesheet
+   Updated: 
    ============================================================ */
 
 /* ---------- Design Tokens ---------- */
 :root {
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
-    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --font-display: 'Sora', 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
 
     /* Type scale (fluid) */
@@ -70,7 +70,7 @@
 
     --header-height: 68px;
     --touch-target: 44px;
-    --container: 1440px;
+    --container: 1280px;
 }
 
 /* ---------- Reset ---------- */
@@ -88,7 +88,7 @@ html {
 }
 
 body {
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
     font-size: var(--text-base);
     line-height: 1.6;
     color: var(--text-main);
@@ -254,7 +254,7 @@ p {
     background: rgba(59, 130, 246, 0.12);
     border: 1px solid rgba(59, 130, 246, 0.25);
     border-radius: var(--radius-full);
-    padding: 3px var(--space-3);
+    padding: 4px var(--space-3);
     white-space: nowrap;
     line-height: 1.4;
 }
@@ -270,7 +270,7 @@ p {
     font-weight: 500;
     color: var(--slate-bright);
     text-decoration: none;
-    padding: 8px 14px;
+    padding: 8px 16px;
     min-height: var(--touch-target);
     display: inline-flex;
     align-items: center;
@@ -289,11 +289,11 @@ p {
 .header-nav .nav-cta {
     background: var(--blue);
     color: #fff;
-    padding: 8px 18px;
+    padding: 8px 16px;
     border-radius: var(--radius-full);
     font-weight: 600;
     box-shadow: 0 2px 16px rgba(59, 130, 246, 0.25);
-    gap: 6px;
+    gap: 8px;
 }
 .header-nav .nav-cta:hover {
     background: var(--blue-hover);
@@ -325,7 +325,7 @@ p {
     padding: var(--space-1) var(--space-4);
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     white-space: nowrap;
     transition: border-color var(--transition);
 }
@@ -342,7 +342,7 @@ p {
 .lang-toggle {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     min-height: var(--touch-target);
     min-width: var(--touch-target);
     padding: 0 var(--space-3);
@@ -370,7 +370,7 @@ p {
     display: none;
     flex-direction: column;
     justify-content: center;
-    gap: 5px;
+    gap: 4px;
     width: var(--touch-target);
     height: var(--touch-target);
     background: none;
@@ -501,9 +501,9 @@ p {
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    padding: 11px var(--space-6);
+    padding: 12px var(--space-6);
     border-radius: var(--radius-sm);
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: 600;
     cursor: pointer;
@@ -570,10 +570,10 @@ p {
 .btn-ghost:active { transform: translateY(0) scale(0.98); }
 
 .btn-sm {
-    padding: 6px var(--space-3);
+    padding: 8px var(--space-3);
     font-size: var(--text-xs);
     min-height: var(--touch-target);
-    gap: 6px;
+    gap: 8px;
     border-radius: 6px;
 }
 
@@ -626,7 +626,7 @@ p {
 .toolbar-section {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     flex-wrap: wrap;
 }
 
@@ -643,7 +643,7 @@ p {
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--slate-dim);
-    margin-right: 2px;
+    margin-right: 4px;
 }
 
 /* Toggle group */
@@ -652,13 +652,13 @@ p {
     background: rgba(2, 6, 23, 0.6);
     border: 1px solid rgba(148, 163, 184, 0.1);
     border-radius: 8px;
-    padding: 2px;
-    gap: 2px;
+    padding: 4px;
+    gap: 4px;
 }
 .toggle-option {
     min-height: 32px;
-    padding: 5px var(--space-3);
-    font-family: var(--font-sans);
+    padding: 4px var(--space-3);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
     font-weight: 500;
     color: var(--slate-bright);
@@ -764,10 +764,10 @@ p {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px var(--space-4);
+    padding: 12px var(--space-4);
     background: rgba(15, 30, 53, 0.6);
     border-bottom: 1px solid rgba(148, 163, 184, 0.08);
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
@@ -778,7 +778,7 @@ p {
     text-transform: uppercase;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
 }
 .pane-label.original { color: var(--del-color); }
 .pane-label.changed { color: var(--add-color); }
@@ -801,7 +801,7 @@ p {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     color: var(--slate);
-    padding: 3px 10px;
+    padding: 4px 12px;
     background: rgba(0, 0, 0, 0.35);
     border-radius: var(--radius-full);
     white-space: nowrap;
@@ -811,10 +811,10 @@ p {
 .upload-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     min-height: var(--touch-target);
     padding: 4px 12px;
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
     font-weight: 500;
     color: var(--slate-bright);
@@ -845,7 +845,7 @@ textarea {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     line-height: 1.7;
-    padding: var(--space-4) 18px;
+    padding: var(--space-4) 16px;
     min-height: 240px;
     caret-color: var(--blue-ink);
     width: 100%;
@@ -905,7 +905,7 @@ textarea::placeholder {
 
 .diff-actions {
     display: flex;
-    gap: 6px;
+    gap: 8px;
     align-items: center;
 }
 
@@ -939,7 +939,7 @@ textarea::placeholder {
 
 /* Word diff */
 .word-diff-wrap {
-    padding: var(--space-4) 20px;
+    padding: var(--space-4) 16px;
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     line-height: 1.9;
@@ -969,7 +969,7 @@ textarea::placeholder {
     font-size: var(--text-xs);
     color: var(--slate-dim);
     text-align: right;
-    padding: 1px 10px 1px 16px;
+    padding: 1px 12px 1px 16px;
     user-select: none;
     min-width: 42px;
     border-right: 1px solid rgba(148, 163, 184, 0.08);
@@ -1099,7 +1099,7 @@ textarea::placeholder {
     text-align: left;
 }
 .feature-card {
-    padding: 22px 20px;
+    padding: 24px 16px;
     background: rgba(15, 30, 53, 0.6);
     border: 1px solid rgba(148, 163, 184, 0.1);
     border-radius: var(--radius);
@@ -1114,7 +1114,7 @@ textarea::placeholder {
 .feature-card h3 {
     font-size: var(--text-base);
     font-weight: 600;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     color: var(--text-strong);
 }
 .feature-card p {
@@ -1151,7 +1151,7 @@ textarea::placeholder {
     border-radius: 50%;
     object-fit: contain;
     border: 2px solid rgba(59, 130, 246, 0.25);
-    padding: 5px;
+    padding: 4px;
     background: rgba(255, 255, 255, 0.03);
     transition: transform var(--transition), border-color var(--transition);
 }
@@ -1206,7 +1206,7 @@ textarea::placeholder {
                 color var(--transition-fast), transform var(--transition-fast);
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
 }
 .footer-link:hover {
     background: rgba(59, 130, 246, 0.1);
@@ -1316,10 +1316,10 @@ textarea::placeholder {
 .cookie-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
 
 .btn-cookie {
-    padding: 9px 22px;
+    padding: 8px 24px;
     border-radius: var(--radius-sm);
     border: 1px solid transparent;
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: 500;
     cursor: pointer;
@@ -1345,10 +1345,10 @@ textarea::placeholder {
    ============================================================ */
 
 @media (max-width: 1100px) {
-    .header { padding: 0 var(--space-5, 20px); }
-    .app-wrapper { padding: 0 18px var(--space-8); }
-    .header-nav a { padding: 6px 10px; }
-    .header-nav .nav-cta { padding: 6px 14px; }
+    .header { padding: 0 var(--space-5, 16px); }
+    .app-wrapper { padding: 0 16px var(--space-8); }
+    .header-nav a { padding: 8px 12px; }
+    .header-nav .nav-cta { padding: 8px 16px; }
 }
 
 @media (max-width: 900px) {
@@ -1374,6 +1374,7 @@ textarea::placeholder {
 }
 
 @media (max-width: 768px) {
+    .toggle-option { min-height: var(--touch-target); }
     :root { --header-height: 60px; }
     .header { padding: 0 var(--space-4); gap: var(--space-2); }
     .header-logo { height: 32px; }
@@ -1381,9 +1382,9 @@ textarea::placeholder {
     .header-stats { display: none; }
 
     .hero { padding: calc(var(--header-height) + var(--space-8)) var(--space-4) var(--space-6); }
-    .hero-badge { font-size: 0.65rem; padding: 4px 12px 4px 10px; }
+    .hero-badge { font-size: 0.65rem; padding: 4px 12px 4px 12px; }
     .hero h1 { font-size: var(--text-4xl); letter-spacing: -0.03em; }
-    .hero > p { font-size: var(--text-base); margin-bottom: 26px; }
+    .hero > p { font-size: var(--text-base); margin-bottom: 24px; }
     .hero-actions { gap: var(--space-2); }
 
     .app-wrapper { padding: 0 var(--space-4) var(--space-8); gap: var(--space-3); }
@@ -1395,39 +1396,39 @@ textarea::placeholder {
     }
     .toolbar-label { display: none; }
     .toolbar-divider { display: none; }
-    .toolbar-section { gap: 6px; }
+    .toolbar-section { gap: 8px; }
     .toolbar-actions { flex: 1; }
     .toolbar-actions .btn { flex: 1; min-width: 0; }
 
     textarea {
         min-height: 150px;
         font-size: var(--text-sm);
-        padding: 12px 14px;
+        padding: 12px 16px;
     }
 
     .pane-header { padding: 8px 12px; }
-    .char-count { font-size: 0.68rem; padding: 2px 8px; }
+    .char-count { font-size: 0.68rem; padding: 4px 8px; }
 
-    .diff-header { padding: 10px 12px; gap: var(--space-2); }
+    .diff-header { padding: 12px 12px; gap: var(--space-2); }
     .diff-title { font-size: 0.68rem; }
     .diff-stats { font-size: 0.68rem; gap: var(--space-2); }
-    .diff-actions .btn-sm { padding: 5px 10px; font-size: 0.68rem; }
+    .diff-actions .btn-sm { padding: 4px 12px; font-size: 0.68rem; }
 
     .diff-output { min-height: 280px; }
     .diff-placeholder { min-height: 280px; padding: var(--space-5); font-size: var(--text-sm); }
 
     .unified-table, .split-table { font-size: 0.74rem; }
-    .line-num { min-width: 34px; padding: 1px 6px 1px 10px; font-size: 0.66rem; }
-    .sign-col { padding: 1px 6px; min-width: 14px; font-size: 0.74rem; }
-    .line-content { padding: 1px 10px 1px 2px; font-size: 0.74rem; }
-    .split-col-header { font-size: 0.68rem; padding: 6px 12px; }
-    .word-diff-wrap { padding: 12px 14px; font-size: 0.74rem; }
+    .line-num { min-width: 34px; padding: 1px 8px 1px 12px; font-size: 0.66rem; }
+    .sign-col { padding: 1px 8px; min-width: 14px; font-size: 0.74rem; }
+    .line-content { padding: 1px 12px 1px 4px; font-size: 0.74rem; }
+    .split-col-header { font-size: 0.68rem; padding: 8px 12px; }
+    .word-diff-wrap { padding: 12px 16px; font-size: 0.74rem; }
 
     .toast {
         bottom: var(--space-4);
         right: var(--space-4);
         left: var(--space-4);
-        padding: 11px var(--space-4);
+        padding: 12px var(--space-4);
         font-size: var(--text-sm);
     }
 
@@ -1435,7 +1436,7 @@ textarea::placeholder {
     .support-card { font-size: var(--text-xs); padding: var(--space-2) var(--space-4); gap: var(--space-2); }
 
     .cookie-content { flex-direction: column; text-align: center; gap: 12px; }
-    .cookie-text { flex-direction: column; gap: 6px; text-align: center; }
+    .cookie-text { flex-direction: column; gap: 8px; text-align: center; }
     .cookie-actions { width: 100%; justify-content: center; }
     .cookie-actions .btn-cookie { flex: 1; max-width: 160px; }
 }
@@ -1449,13 +1450,13 @@ textarea::placeholder {
 
     .app-wrapper { padding: 0 var(--space-3) var(--space-6); gap: var(--space-3); }
 
-    .toolbar { padding: var(--space-2); gap: 6px; }
+    .toolbar { padding: var(--space-2); gap: 8px; }
 
     .toolbar-actions {
     flex: 0 0 100%;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
+    gap: 8px;
 }
 .toolbar-actions .btn {
     flex: none;
@@ -1470,26 +1471,26 @@ textarea::placeholder {
     height: 12px;
 }
 
-    .btn-sm { padding: 6px 10px; font-size: 0.7rem; }
-    .toggle-option { padding: 5px 10px; font-size: 0.7rem; }
-    .checkbox-label { font-size: 0.7rem; padding: 4px 6px; gap: 6px; }
+    .btn-sm { padding: 8px 12px; font-size: 0.7rem; }
+    .toggle-option { padding: 4px 12px; font-size: 0.7rem; }
+    .checkbox-label { font-size: 0.7rem; padding: 4px 8px; gap: 8px; }
     .checkbox-label input[type="checkbox"] { width: 16px; height: 16px; }
     .checkbox-label input[type="checkbox"]:checked::after {
         left: 4px; top: 1px; width: 6px; height: 10px;
     }
 
     .pane-actions { gap: 4px; }
-    .upload-btn { padding: 4px 10px; font-size: 0.7rem; }
+    .upload-btn { padding: 4px 12px; font-size: 0.7rem; }
     .char-count { display: none; }
 
     .diff-actions .btn-sm span { display: none; }
     .diff-actions .btn-sm { min-width: var(--touch-target); justify-content: center; }
 
-    .feature-card { padding: 18px 16px; }
-    .feature-icon { width: 22px; height: 22px; margin-bottom: 10px; }
+    .feature-card { padding: 16px 16px; }
+    .feature-icon { width: 22px; height: 22px; margin-bottom: 12px; }
 
-    .footer-links { gap: 6px; }
-    .footer-link { font-size: 0.75rem; padding: 6px 12px; }
+    .footer-links { gap: 8px; }
+    .footer-link { font-size: 0.75rem; padding: 8px 12px; }
 }
 
 @media (max-width: 400px) {
@@ -1501,20 +1502,20 @@ textarea::placeholder {
     .hero h1 { font-size: 1.9rem; }
     .hero > p { font-size: 0.88rem; }
 
-    .app-wrapper { padding: 0 var(--space-2) var(--space-6); gap: 10px; }
+    .app-wrapper { padding: 0 var(--space-2) var(--space-6); gap: 12px; }
 
-    .toolbar { padding: var(--space-2); gap: 5px; }
+    .toolbar { padding: var(--space-2); gap: 4px; }
     .toolbar-actions { width: 100%; }
     .btn-sm { padding: 4px 8px; font-size: 0.68rem; gap: 4px; }
     .btn-sm svg { width: 12px; height: 12px; }
 
-    textarea { min-height: 120px; padding: 10px 12px; font-size: 0.74rem; }
+    textarea { min-height: 120px; padding: 12px 12px; font-size: 0.74rem; }
 
     .unified-table, .split-table { font-size: 0.68rem; }
     .line-num { min-width: 26px; padding: 1px 4px 1px 8px; font-size: 0.6rem; }
     .sign-col { padding: 1px 4px; min-width: 12px; font-size: 0.68rem; }
-    .line-content { padding: 1px 8px 1px 2px; font-size: 0.68rem; }
-    .split-col-header { padding: 5px 10px; font-size: 0.62rem; }
+    .line-content { padding: 1px 8px 1px 4px; font-size: 0.68rem; }
+    .split-col-header { padding: 4px 12px; font-size: 0.62rem; }
 
     .footer-name { font-size: var(--text-xl); }
     .footer-tagline { font-size: 0.74rem; }

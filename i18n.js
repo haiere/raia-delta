@@ -1,6 +1,6 @@
 /* ============================================================
-   Raia Delta v1.2.5 | i18n
-   Updated: 12 November 2026
+   Raia Delta v1.2.6 | i18n
+   Updated: 
    Languages: Bahasa Indonesia (id) and English (en)
 
    API:
@@ -29,7 +29,7 @@
     var messages = {
         id: {
             /* Meta */
-            'meta.title': 'Raia Delta v1.2.5 | Pembanding Teks Online Gratis',
+            'meta.title': 'Raia Delta v1.2.6 | Pembanding Teks Online Gratis',
             'meta.description': 'Raia Delta adalah pembanding teks online gratis yang mengutamakan privasi. Bandingkan kode, teks, dan file dengan perbedaan per baris atau per kata. Cepat, sederhana, dan diproses di browser kamu.',
             'meta.ogDescription': 'Bandingkan teks, kode, dan file dengan perbedaan per baris atau per kata. Mengutamakan privasi, ringan, dan diproses langsung di browser kamu.',
             'meta.twitterDescription': 'Bandingkan teks, kode, dan file per baris atau per kata dengan alat browser yang cepat dan mengutamakan privasi.',
@@ -124,7 +124,11 @@
             'footer.supportPrompt': 'Suka dengan Raia Delta?',
             'footer.supportButton': 'Traktir kopi',
             'footer.supportAria': 'Traktir Haiere kopi',
-            'footer.copyright': '© 2026 Haiere. Hak cipta dilindungi. Raia Delta v1.2.5',
+            'footer.terms': 'Ketentuan',
+            'footer.connect': 'Hubungi',
+            'footer.donate': 'Donasi',
+            'footer.donateAria': 'Donasi untuk Muhaajir',
+            'footer.copyright': '©2026 Muhaajir Made With Love',
 
             /* Toast notifications */
             'toast.copied': 'Tersalin!',
@@ -153,7 +157,7 @@
 
         en: {
             /* Meta */
-            'meta.title': 'Raia Delta v1.2.5 | Free Online Text Diff Checker',
+            'meta.title': 'Raia Delta v1.2.6 | Free Online Text Diff Checker',
             'meta.description': 'Raia Delta is a free, privacy-first online text diff checker for comparing code, text, and files with line or word-level differences. Fast, simple, and processed entirely in your browser.',
             'meta.ogDescription': 'Compare text, code, and files with fast line or word-level differences. Privacy-first, lightweight, and processed locally in your browser.',
             'meta.twitterDescription': 'Compare text, code, and files with line or word-level differences in a fast, privacy-first browser tool.',
@@ -248,7 +252,11 @@
             'footer.supportPrompt': 'Enjoying Raia Delta?',
             'footer.supportButton': 'Buy Me a Coffee',
             'footer.supportAria': 'Buy Haiere a coffee',
-            'footer.copyright': '© 2026 Haiere. All rights reserved. Raia Delta v1.2.5',
+            'footer.terms': 'Terms',
+            'footer.connect': 'Connect',
+            'footer.donate': 'Donate',
+            'footer.donateAria': 'Donate to Muhaajir',
+            'footer.copyright': '©2026 Muhaajir Made With Love',
 
             /* Toast notifications */
             'toast.copied': 'Copied!',

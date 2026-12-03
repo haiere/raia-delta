@@ -2,9 +2,9 @@
 
 # Raia Delta
 
-**A lightweight, privacy-first text diff checker**
+**A lightweight, privacy-first text diff checker that runs in your browser.**
 
-Compare text, code, and files directly in your browser. No account is required, and comparisons run locally without a backend server.
+Compare text, code, and files. No account, no backend server, no text storage.
 
 <br />
 
@@ -12,7 +12,7 @@ Compare text, code, and files directly in your browser. No account is required, 
   <img src="https://i.postimg.cc/8PJ0bhb1/H-haiere.webp" alt="Raia Delta logo" width="96" />
 </a>
 
-<br />
+<br /><br />
 
 <a href="https://hajir.is-a.dev/raia-delta/">
   <img src="https://img.shields.io/badge/Live_Demo-hajir.is--a.dev%2Fraia--delta-3B82F6?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Live demo of Raia Delta" />
@@ -21,9 +21,9 @@ Compare text, code, and files directly in your browser. No account is required, 
   <img src="https://img.shields.io/badge/Support_the_Project-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Support Raia Delta on Buy Me a Coffee" />
 </a>
 
-<br />
+<br /><br />
 
-<img src="https://img.shields.io/badge/Version-1.2.5-brightgreen?style=flat-square" alt="Version 1.2.5" />
+<img src="https://img.shields.io/badge/Version-1.2.6-brightgreen?style=flat-square" alt="Version 1.2.6" />
 <img src="https://img.shields.io/badge/Status-Active-success?style=flat-square" alt="Project status: active" />
 <img src="https://img.shields.io/badge/License-All_Rights_Reserved-lightgrey?style=flat-square" alt="License: all rights reserved" />
 
@@ -40,242 +40,118 @@ Compare text, code, and files directly in your browser. No account is required, 
 
 ---
 
-## Table of Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Getting Started](#getting-started)
-- [Usage](#usage)
-- [Keyboard Shortcuts](#keyboard-shortcuts)
-- [Project Structure](#project-structure)
-- [Supported Platforms](#supported-platforms)
-- [Security and Privacy](#security-and-privacy)
-- [Performance Notes](#performance-notes)
-- [Troubleshooting](#troubleshooting)
-- [Roadmap](#roadmap)
-- [Development](#development)
-- [Contributing](#contributing)
-- [License](#license)
-- [Author](#author)
-- [Support](#support)
-
----
-
-## Overview
-
-Raia Delta is a free, client-side text comparison tool. It finds the differences between two versions of text, code, or documents.
-
-It supports:
-
-- Line-by-line and word-level comparison
-- Split and unified result views
-- File upload from your device
-- Live comparison while you type
-- Copying and exporting the diff
-- An interface in Bahasa Indonesia and English
-
-> [!IMPORTANT]
-> Comparisons run locally in the browser. Text is not intended to be sent to a backend server for processing.
-
-**Designed for:**
-
-- Developers comparing source code
-- Writers reviewing document revisions
-- Students checking changes between assignments
-- Researchers comparing notes and references
-- Anyone who needs a fast, simple comparison tool
-
----
-
 ## Features
 
 | Feature | Description |
 |---|---|
-| **Line diff** | Compare text line by line, suited to code and structured documents |
-| **Word diff** | Detect changes inside individual lines or sentences |
-| **Split view** | Show the original and changed text side by side |
-| **Unified view** | Show all changes in one continuous flow |
-| **Local processing** | Run the comparison directly in the browser |
-| **File upload** | Load supported text files from your device |
-| **Live preview** | Update the result automatically while you type |
-| **Ignore Case** | Ignore uppercase and lowercase differences |
-| **Ignore Whitespace** | Ignore differences caused by spacing |
-| **Copy diff** | Copy the result as plain text |
-| **Export diff** | Download the result as a `.diff` file |
-| **Bilingual interface** | Switch between Bahasa Indonesia and English |
-| **Responsive layout** | Adapts to desktop, tablet, and mobile screens |
-| **Keyboard access** | Use the main controls with a keyboard, with a skip link and visible focus states |
-| **Motion** | Subtle reveal animations with GSAP, disabled when reduced motion is requested |
-| **Keyboard shortcuts** | Run the comparison quickly with Ctrl + Enter or Cmd + Enter |
-| **Cookie preference** | Store the consent choice locally |
+| **Line diff** | Compare text line by line. Good for code and structured documents. |
+| **Word diff** | Find changes inside a line or sentence. |
+| **Split view** | Show the original and changed text side by side. |
+| **Unified view** | Show all changes in one flow. |
+| **Local processing** | The comparison runs in your browser. |
+| **File upload** | Load supported text files from your device. |
+| **Live preview** | Update the result while you type. |
+| **Ignore Case** | Ignore uppercase and lowercase differences. |
+| **Ignore Whitespace** | Ignore differences caused by spacing. |
+| **Copy and export** | Copy the diff as plain text or download it as a `.diff` file. |
+| **Bilingual interface** | Switch between Bahasa Indonesia and English. |
+| **Responsive layout** | Works on desktop, tablet, and mobile screens. |
+| **Keyboard access** | Use the main controls with a keyboard. Focus states are visible. |
+| **Motion** | Light reveal animations with GSAP. Turned off when reduced motion is on. |
+| **Keyboard shortcuts** | Press Ctrl + Enter or Cmd + Enter to compare. |
+| **Cookie preference** | Stores your consent choice in local storage. |
 
 ---
 
-## Tech Stack
+## Demo
 
-- HTML5, CSS3, and vanilla JavaScript
-- [jsDiff](https://github.com/kpdecker/jsdiff) 5.2.0 for the comparison engine, loaded from jsDelivr
-- [GSAP](https://gsap.com/) 3.12.5 with ScrollTrigger for motion, loaded from cdnjs
-- Google Fonts: Plus Jakarta Sans, Inter, and JetBrains Mono
-- Inline SVG icons
+Try it live at **[hajir.is-a.dev/raia-delta](https://hajir.is-a.dev/raia-delta/)**.
+
+<!-- TODO: add a screenshot here, e.g. docs/screenshot.png -->
 
 ---
 
-## Getting Started
+## Installation
 
-### Prerequisites
+### Hosted version
 
-| Requirement | Details |
-|---|---|
-| **Browser** | A modern browser: Chrome, Firefox, Safari, or Microsoft Edge |
-| **JavaScript** | Enabled |
-| **Connection** | Needed during the first page load for fonts, the diff library, and GSAP |
-| **Build tools** | None. No runtime, package manager, or server is required |
+Open **[hajir.is-a.dev/raia-delta](https://hajir.is-a.dev/raia-delta/)** in your browser.
 
-> [!NOTE]
-> After the browser caches the required resources, the application may keep working offline, depending on browser cache behavior.
+### Run locally
 
-### Installation
+1. Clone the repository:
 
-**Hosted version**
+   ```bash
+   git clone https://github.com/haiere/raia-delta.git
+   cd raia-delta
+   ```
 
-Open the official site: **[hajir.is-a.dev/raia-delta](https://hajir.is-a.dev/raia-delta/)**
+2. Keep these four files in the same folder: `index.html`, `style.css`, `script.js`, and `i18n.js`.
 
-**Run locally**
+3. Open `index.html` in a modern browser.
 
-Clone the repository:
+No build tools, package manager, or server are needed. An internet connection is needed on the first load for fonts, the diff library, and GSAP. After the browser caches them, the app may work offline.
 
-```bash
-git clone https://github.com/haiere/raia-delta.git
-cd raia-delta
-```
+### Requirements
 
-Make sure these four files are in the same directory:
-
-```text
-index.html
-style.css
-script.js
-i18n.js
-```
-
-Then open `index.html` in a modern browser:
-
-```bash
-# macOS
-open index.html
-
-# Windows (Command Prompt)
-start index.html
-
-# Linux
-xdg-open index.html
-```
-
-### Environment Variables
-
-This project does not use environment variables and does not require any secrets.
-
-### Running Locally
-
-No development server is needed. Opening `index.html` in a browser is enough.
-
-### Build
-
-No build step is required. To deploy, upload the four files to any static hosting service.
+- A modern browser: Chrome, Firefox, Safari, or Microsoft Edge
+- JavaScript enabled
 
 ---
 
-## Usage
+## How to Use
 
-### Quick Start
+1. Paste the original text into **Original Text**.
+2. Paste the changed text into **Changed Text**.
+3. Wait for the live result, or click **Compare**.
+4. Choose **Line** or **Word** mode.
+5. Choose **Split** or **Unified** view.
+6. Turn on **Ignore Case** or **Ignore Whitespace** if you need them.
+7. Copy or export the result.
 
-1. Open Raia Delta.
-2. Paste the original text into the **Original Text** pane.
-3. Paste the changed text into the **Changed Text** pane.
-4. Wait for the live comparison, or click **Compare**.
-5. Choose **Line** or **Word** mode.
-6. Choose **Split** or **Unified** view.
-7. Turn on **Ignore Case** or **Ignore Whitespace** if needed.
-8. Copy or export the result.
+### Toolbar
 
-### Input Panes
-
-| Pane | Purpose |
+| Control | What it does |
 |---|---|
-| **Original Text** | The base or previous version |
-| **Changed Text** | The new or modified version |
+| **Compare** | Run the comparison now |
+| **Swap** | Exchange the two texts |
+| **Clear** | Clear both panes and the result |
+| **Line / Word** | Choose the comparison unit |
+| **Split / Unified** | Choose the result layout |
+| **Ignore Case / Ignore Whitespace** | Relax how differences are counted |
 
-Each pane includes a live character counter, an Upload button, a Clear button, and automatic comparison while you type.
+### File upload
 
-### File Upload
+Supported extensions: `.txt`, `.md`, `.json`, `.csv`, `.js`, `.ts`, `.html`, `.css`, and `.py`. Files are read in the browser and are not uploaded. For other file types, copy and paste the content.
 
-Supported extensions: `.txt`, `.md`, `.json`, `.csv`, `.js`, `.ts`, `.html`, `.css`, and `.py`.
-
-1. Click **Upload** in the pane you want to fill.
-2. Select a supported file.
-3. Wait for the content to appear in the pane.
-4. Compare it with the content in the other pane.
-
-Files are read locally by the browser. For unsupported files, copy and paste the content manually.
-
-### Toolbar Controls
-
-| Control | Description |
-|---|---|
-| **Compare** | Run the comparison manually |
-| **Swap** | Exchange the original and changed text |
-| **Clear** | Clear both panes and reset the result |
-| **Line** | Compare line by line |
-| **Word** | Compare word by word |
-| **Split** | Show the original and changed text separately |
-| **Unified** | Show all changes in a single flow |
-| **Ignore Case** | Treat uppercase and lowercase letters as equal |
-| **Ignore Whitespace** | Ignore differences caused by whitespace |
-
-### Language
-
-The interface is available in Bahasa Indonesia and English. By default, it follows your browser language. Click the language button in the header, or in the mobile menu, to switch. Your choice is saved in local storage under the key `raia-delta-lang`.
-
-### Diff Output
+### Diff markers
 
 | Marker | Meaning |
 |---|---|
-| `−` | Removed content |
-| `+` | Added content |
-| (none) | Unchanged content |
+| `−` | Removed |
+| `+` | Added |
+| (none) | Unchanged |
 
-The result header also shows the number of removed, added, and unchanged items.
+### Language
 
-> [!TIP]
-> On larger screens, split view shows both sides next to each other. On smaller screens, the layout adapts for mobile use.
+The interface follows your browser language by default. Click the language button in the header or the mobile menu to switch. Your choice is saved in local storage under `raia-delta-lang`.
 
-### Export Options
-
-| Action | Description |
-|---|---|
-| **Copy** | Copy the plain-text diff to the clipboard |
-| **Export** | Download the result as `raia-delta-diff.diff` |
-
-The exported file uses conventional diff markers:
-
-```text
-- Removed content
-+ Added content
-  Unchanged content
-```
-
----
-
-## Keyboard Shortcuts
+### Keyboard shortcuts
 
 | Action | Shortcut |
 |---|---|
-| Compare | Ctrl + Enter (Windows and Linux) |
-| Compare | Cmd + Enter (macOS) |
+| Compare (Windows and Linux) | Ctrl + Enter |
+| Compare (macOS) | Cmd + Enter |
 | Close the mobile menu | Escape |
 | Focus the original pane | Click **Start Typing** |
+
+### Troubleshooting
+
+- **The diff library failed to load.** Check your connection and confirm that `https://cdn.jsdelivr.net/npm/diff@5.2.0/dist/diff.min.js` is reachable. If a CDN is blocked on your network, host the library yourself.
+- **My file does not load.** Check that the extension is supported. For other files, paste the content.
+- **The diff does not update.** Make sure at least one pane has text. Click **Compare** or refresh the page. Check the browser console for errors.
+- **Split view is crowded on mobile.** Switch to **Unified** view.
+- **Animations do not appear.** Motion is off when your system asks for reduced motion. Check your accessibility settings.
 
 ---
 
@@ -283,212 +159,24 @@ The exported file uses conventional diff markers:
 
 ```text
 raia-delta/
-├── index.html      # Markup, SEO metadata, and structured data
-├── style.css       # Layout, colors, typography, and responsive styles
-├── script.js       # Diff logic, controls, upload, export, and motion
-├── i18n.js         # Translations (Bahasa Indonesia and English)
-└── README.md       # Project documentation
+├── index.html    # Markup, SEO metadata, and structured data
+├── style.css     # Design tokens, layout, and responsive styles
+├── script.js     # Diff logic, controls, upload, export, and motion
+├── i18n.js       # Translations (Bahasa Indonesia and English)
+├── LICENSE       # License terms
+└── README.md     # Project documentation
 ```
-
----
-
-## Supported Platforms
-
-| Platform | Status |
-|---|---|
-| Chrome | Supported |
-| Firefox | Supported |
-| Safari | Supported |
-| Microsoft Edge | Supported |
-| Desktop, tablet, and mobile layouts | Responsive |
-| Offline use | Depends on browser cache after the first load |
-
----
-
-## Security and Privacy
-
-Raia Delta is designed with a privacy-first approach.
-
-**What stays local**
-
-- Text comparison runs in the browser.
-- Text is not intended to be sent to a comparison server.
-- Uploaded files are read by the browser.
-- The cookie consent choice and the selected language are stored in local storage.
-- No account or registration is required.
-
-**What is not collected**
-
-- No authentication data
-- No text database
-- No analytics script in the application code
-- No user profiling or telemetry
-
-**External resources**
-
-The application may load these resources:
-
-- Google Fonts
-- The jsDiff library from jsDelivr
-- The GSAP library from cdnjs
-- The Buy Me a Coffee page, only when you open it
-
----
-
-## Performance Notes
-
-- Live comparison uses a short debounce delay to avoid unnecessary work while typing.
-- DOM updates are kept to a minimum to keep the interface responsive.
-- Very large files may take longer to process.
-- Word-level comparison requires more processing than line-level comparison.
-- Split view scroll synchronization works on screens wider than 820 px.
-- Unified view may be easier to read for long content on mobile devices.
-
----
-
-## Troubleshooting
-
-<details>
-<summary><b>The diff library failed to load</b></summary>
-
-<br />
-
-Check your internet connection and confirm that this URL is reachable:
-
-```text
-https://cdn.jsdelivr.net/npm/diff@5.2.0/dist/diff.min.js
-```
-
-If the CDN is blocked, consider downloading the library and hosting it yourself.
-
-</details>
-
-<details>
-<summary><b>My file does not load</b></summary>
-
-<br />
-
-Confirm that the file uses a supported extension: `.txt`, `.md`, `.json`, `.csv`, `.js`, `.ts`, `.html`, `.css`, or `.py`. For other files, copy and paste the content manually.
-
-</details>
-
-<details>
-<summary><b>The diff does not update</b></summary>
-
-<br />
-
-1. Confirm that at least one pane contains text.
-2. Click **Compare**, or press Ctrl + Enter or Cmd + Enter.
-3. Refresh the page.
-4. Check the browser developer console for errors.
-
-</details>
-
-<details>
-<summary><b>The character count looks higher than expected</b></summary>
-
-<br />
-
-The counter includes letters, numbers, symbols, spaces, tabs, and line breaks. This is intentional.
-
-</details>
-
-<details>
-<summary><b>Split view looks crowded on mobile</b></summary>
-
-<br />
-
-Use **Unified** view for a more compact layout on small screens.
-
-</details>
-
-<details>
-<summary><b>Animations do not appear</b></summary>
-
-<br />
-
-Motion is turned off when your system requests reduced motion. Check your accessibility settings. If the page is not animating and reduced motion is off, confirm that the GSAP library loaded from cdnjs.
-
-</details>
-
----
-
-## Roadmap
-
-Potential future improvements:
-
-- Syntax highlighting for common programming languages
-- Patience diff algorithm
-- Histogram diff algorithm
-- Dark and light theme switcher
-- Inline word highlights in line mode
-- Collapsible unchanged sections
-- Drag-and-drop file upload
-- Better performance for large files
-- Custom export formats
-- Additional accessibility controls
-- Optional local history
-- Installable Progressive Web App support
-
----
-
-## Development
-
-Raia Delta uses a simple static structure.
-
-1. Open the project folder in a code editor.
-2. Edit `index.html`, `style.css`, `script.js`, or `i18n.js`.
-3. Open or refresh `index.html`.
-4. Test in more than one browser.
-5. Check desktop, tablet, and mobile layouts.
-6. Verify comparison, upload, copy, export, and language switching.
-
-> [!NOTE]
-> No transpiler, bundler, package manager, or build command is required.
-
-**Testing checklist**
-
-- [ ] Line and word comparison work
-- [ ] Split and unified views display correctly
-- [ ] Ignore Case and Ignore Whitespace work
-- [ ] File upload works for supported formats
-- [ ] Clear, Swap, Copy, and Export work
-- [ ] Keyboard shortcuts work
-- [ ] Mobile navigation opens and closes correctly
-- [ ] Language switch updates all visible text
-- [ ] Cookie and language preferences persist after reload
-- [ ] The layout stays usable on mobile screens
 
 ---
 
 ## Contributing
 
-Contributions, bug reports, and suggestions are welcome.
+Bug reports, ideas, and pull requests are welcome.
 
-<details>
-<summary><b>Report a bug</b></summary>
-
-<br />
-
-1. Open an issue.
-2. Describe the problem clearly.
-3. Include your browser and operating system.
-4. List the steps to reproduce the problem.
-5. Add screenshots or console errors when they help.
-
-</details>
-
-<details>
-<summary><b>Submit a change</b></summary>
-
-<br />
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Make your changes.
-4. Test the feature locally.
-5. Commit your changes.
-6. Open a pull request with a clear description.
+1. Open an issue. Include your browser, your operating system, and the steps to reproduce the problem.
+2. For a code change, fork the repository and create a feature branch.
+3. Test the change in more than one browser and at mobile, tablet, and desktop widths.
+4. Open a pull request with a clear description.
 
 ```bash
 git checkout -b feature/improved-diff-output
@@ -497,44 +185,33 @@ git commit -m "Improve diff output"
 git push origin feature/improved-diff-output
 ```
 
-</details>
-
 ---
 
 ## License
 
 Copyright © 2026 Haiere. All rights reserved.
 
-Raia Delta is provided for personal and internal use. Redistribution, resale, modification, or commercial use is not permitted without prior written permission from the author.
+Raia Delta is provided for personal and internal use. Redistribution, resale, modification, or commercial use is not permitted without written permission from the author. See [LICENSE](LICENSE) for the full terms.
 
 ---
 
-## Author
+## Credits
 
-Developed and maintained by Haiere & Hajir Studio.
+- [jsDiff](https://github.com/kpdecker/jsdiff) 5.2.0, the comparison engine
+- [GSAP](https://gsap.com/) 3.12.5 with ScrollTrigger, for motion
+- Fonts: Sora, Inter, and JetBrains Mono, from Google Fonts
+- Developed and maintained by Haiere & Hajir Studio
 
-<a href="https://hajir.is-a.dev/raia-delta/">
-  <img src="https://img.shields.io/badge/Website-hajir.is-a.dev/hajirsync-3B82F6?style=flat-square&logo=cloudflare&logoColor=white" alt="Website" />
-</a>
-<a href="https://github.com/haiere/raia-delta">
-  <img src="https://img.shields.io/badge/Repository-github.com%2Fhaiere%2Fraia--delta-181717?style=flat-square&logo=github&logoColor=white" alt="Repository" />
-</a>
+**Links**
 
----
-
-## Support
-
-If Raia Delta is useful to you, consider supporting its continued development. Support helps cover hosting, domain costs, bug fixes, accessibility work, and long-term maintenance.
-
-<a href="https://buymeacoffee.com/hajirstudio">
-  <img src="https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee" />
-</a>
+- Website: [hajir.is-a.dev/raia-delta](https://hajir.is-a.dev/raia-delta/)
+- Repository: [github.com/haiere/raia-delta](https://github.com/haiere/raia-delta)
 
 ---
 
 <div align="center">
 
-Raia Delta · Where every change becomes clear
+**Raia Delta** · Where every change becomes clear
 
 <br />
 
@@ -542,9 +219,10 @@ Raia Delta · Where every change becomes clear
   <img src="https://img.shields.io/badge/Visit_Raia_Delta-3B82F6?style=for-the-badge&logo=cloudflare&logoColor=white" alt="Visit Raia Delta" />
 </a>
 
-<br />
-<br />
+<br /><br />
 
-<sub>Copyright © 2026 Haiere. All rights reserved.</sub>
+©2026 Muhaajir Made With Love
+
+[Privacy](https://hajir.is-a.dev/raia-footer/privacy) · [Terms](https://hajir.is-a.dev/raia-footer/terms) · [Connect](https://hajir.is-a.dev/connect) · [Donate](https://hajir.is-a.dev/support)
 
 </div>
